@@ -50,6 +50,7 @@ def test_mapping_example_intent_expectation() -> None:
     assert ex.expected_tool == "wipe_db"
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_mapping_example_to_dspy_example() -> None:
     ex = MappingExample(
         tool_name="read_file",

@@ -1,5 +1,7 @@
+from typing import TYPE_CHECKING
+
 from toolforge.config import DSPyConfig, DSPyOptimizationConfig
-from toolforge.intelligence.agent import AgentResult, ToolForgeAgent
+from toolforge.intelligence._dspy import load_dspy
 from toolforge.intelligence.benchmark import (
     BenchmarkComparison,
     BenchmarkMetrics,
@@ -46,15 +48,25 @@ from toolforge.intelligence.tools import (
     to_dspy_tools,
 )
 
+if TYPE_CHECKING:
+    from toolforge.intelligence.agent import AgentResult, ToolForgeAgent
+
+
+def __getattr__(name: str):
+    if name in {"AgentResult", "ToolForgeAgent"}:
+        from toolforge.intelligence import agent
+
+        return getattr(agent, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(__all__))
+
 
 def is_dspy_available() -> bool:
-    """Return True if dspy is installed and importable, False otherwise."""
-    try:
-        import dspy  # noqa: F401
-
-        return True
-    except ImportError:
-        return False
+    """Return False when DSPy is absent and surface a broken installation."""
+    return load_dspy() is not None
 
 
 __all__ = [

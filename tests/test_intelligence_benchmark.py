@@ -173,7 +173,12 @@ def test_benchmark_runner_dspy_with_mock():
             confidence=0.5,
         )
 
-    mock_dspy_mapper = DSPyToolMapper(enricher_module=mock_enricher)
+    def unused_disambiguator(**_):
+        raise AssertionError("Classification benchmark should not disambiguate")
+
+    mock_dspy_mapper = DSPyToolMapper(
+        enricher_module=mock_enricher, disambiguator_module=unused_disambiguator
+    )
     runner = BenchmarkRunner(dspy_mapper=mock_dspy_mapper)
 
     comparison = runner.run(dataset=dataset)

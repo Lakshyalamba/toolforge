@@ -9,107 +9,105 @@ on:
 permissions:
   contents: read
 
+env:
+  UV_VERSION: "0.12.23"
+  PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+
 jobs:
-  lint-format-typecheck:
-    name: Code Quality (Lint, Format, Type Check)
+  quality:
+    name: Ruff and Mypy
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          python-version: "3.11"
-          cache: "pip"
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install locked quality tools
+        run: uv sync --locked --python 3.11.17 --group current --extra dev --extra dspy
+      - name: Check formatting
+        run: .venv/bin/ruff format --check .
+      - name: Lint
+        run: .venv/bin/ruff check .
+      - name: Type check
+        run: .venv/bin/mypy src/toolforge
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,dspy]"
-
-      - name: Check code formatting with Ruff
-        run: |
-          ruff format --check .
-
-      - name: Lint codebase with Ruff
-        run: |
-          ruff check .
-
-      - name: Type check with Mypy
-        run: |
-          mypy src/toolforge
-
-  tests-with-dspy:
-    name: Tests (Python ${{ matrix.python-version }} with DSPy)
+  test:
+    name: Tests (Python ${{ matrix.python }}, ${{ matrix.resolution }}, ${{ matrix.profile }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python: ["3.11.17", "3.12.15", "3.13.16", "3.14.2"]
+        resolution: [minimum, current]
+        profile: [core, dspy]
+    env:
+      PYTHON_VERSION: ${{ matrix.python }}
+      RESOLUTION: ${{ matrix.resolution }}
+      PROFILE: ${{ matrix.profile }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: "pip"
-
-      - name: Install dependencies with DSPy
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install locked profile and verify resolved metadata
+        shell: bash
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,dspy]"
-
-      - name: Run test suite with Pytest
+          extras=(--extra dev)
+          if [[ "$PROFILE" == dspy ]]; then extras+=(--extra dspy); fi
+          uv sync --locked --python "$PYTHON_VERSION" --group "$RESOLUTION" --group ci "${extras[@]}"
+          uv pip check
+          .venv/bin/python -I -c 'import sys; from importlib.util import find_spec; assert (find_spec("dspy") is not None) == (sys.argv[1] == "dspy")' "$PROFILE"
+          mkdir -p reports
+          .venv/bin/python -VV > reports/python.txt
+          uv pip freeze | awk '/^[A-Za-z0-9_.-]+==/ && !/^mcptoolforge==/' > reports/dependencies.txt
+      - name: Test and measure coverage
         run: |
-          pytest --durations=10
+          .venv/bin/python -m coverage run -m pytest -p anyio.pytest_plugin --junitxml=reports/pytest.xml
+          .venv/bin/python -m coverage json -o reports/coverage.json
+          .venv/bin/python ci/check_coverage.py "$PROFILE" reports/coverage.json
+      - name: Audit the installed public dependencies
+        if: ${{ !cancelled() && hashFiles('reports/dependencies.txt') != '' }}
+        run: |
+          .venv/bin/python -m pip_audit --no-deps --disable-pip --progress-spinner off \
+            --vulnerability-service pypi --format json --output reports/advisories.json \
+            --requirement reports/dependencies.txt
+      - name: Save test, coverage and dependency evidence
+        if: ${{ !cancelled() && hashFiles('reports/python.txt') != '' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: baseline-${{ matrix.python }}-${{ matrix.resolution }}-${{ matrix.profile }}
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
 
-  tests-without-dspy:
-    name: Tests (Python 3.11 without DSPy)
+  build:
+    name: Build and verify installed packages
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          python-version: "3.11"
-          cache: "pip"
-
-      - name: Install dependencies (Core & Dev only)
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
-
-      - name: Run tests verifying clean fallback when DSPy is not installed
-        run: |
-          pytest
-
-  build-check:
-    name: Package Build & Metadata Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
-          python-version: "3.11"
-          cache: "pip"
-
-      - name: Install build tools
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install build twine hatchling
-
-      - name: Build sdist and wheel artifacts
-        run: |
-          python -m build
-
-      - name: Verify package metadata with Twine
-        run: |
-          twine check --strict dist/*
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install locked build tools
+        run: uv sync --locked --python 3.11.17 --group current --group ci-build --extra dev
+      - name: Build wheel and sdist
+        run: .venv/bin/python -m build --no-isolation
+      - name: Validate artifact metadata
+        run: .venv/bin/python -m twine check --strict dist/*
+      - name: Install artifacts and exercise packaged CLI and stdio
+        run: bash ci/verify_artifacts.sh .venv/bin/python

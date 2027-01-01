@@ -32,8 +32,8 @@ confidence_threshold = 0.6               # Minimum score before falling back (0.
 compiled_program_path = "models/opt.json"# Optional path to saved compiled DSPy program
 
 [tool.toolforge.dspy.optimization]
-enabled = false                          # Enable prompt optimization
-cache_dir = ".toolforge/intelligence"    # Directory for cached programs and demonstrations
+enabled = false                          # Reserved for future workflow control
+cache_dir = ".toolforge/intelligence"    # Reserved cache setting
 max_bootstrapped_demos = 2               # Number of bootstrapped few-shot examples
 max_labeled_demos = 2                    # Number of human-labeled demonstrations
 ```
@@ -43,12 +43,12 @@ max_labeled_demos = 2                    # Number of human-labeled demonstration
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `dspy.enabled` | boolean | `false` | When `true`, enables DSPy-powered semantic tool mapping. |
-| `dspy.model` | string | `""` | Language model format supported by LiteLLM (e.g. `openai/gpt-4o-mini`, `anthropic/claude-3-5-sonnet`, `openrouter/...`). |
+| `dspy.model` | string | `None` | Language model identifier supported by the qualified DSPy runtime (e.g. `openai/gpt-4o-mini`, `anthropic/claude-3-5-sonnet`, `openrouter/...`). |
 | `dspy.temperature` | float | `0.0` | Sampling temperature between `0.0` and `2.0`. |
 | `dspy.confidence_threshold` | float | `0.6` | Minimum confidence score required to use semantic enrichment. Mappings scoring below fallback to `StaticToolMapper`. |
 | `dspy.compiled_program_path` | string | `None` | Path to a compiled DSPy JSON state file produced by `toolforge optimize`. |
-| `optimization.enabled` | boolean | `false` | Enables offline dataset-driven prompt optimization. |
-| `optimization.cache_dir` | string | `".toolforge/intelligence"` | Directory where compiled artifacts and datasets are cached. |
+| `optimization.enabled` | boolean | `false` | Reserved configuration. The current CLI starts optimization from the explicit `optimize` command. |
+| `optimization.cache_dir` | string | `".toolforge/intelligence"` | Reserved configuration. The current CLI uses the explicit `--output` path or its default output file. |
 | `optimization.max_bootstrapped_demos` | integer | `2` | Maximum few-shot demonstrations to bootstrap from dataset. |
 | `optimization.max_labeled_demos` | integer | `2` | Maximum labeled examples to retain in prompt context. |
 
@@ -70,5 +70,5 @@ ToolForge resolves credentials from standard environment variables:
 ## Validation & Fallbacks
 
 - If `dspy.enabled = true` but `dspy` is not installed, ToolForge raises `DSPyNotInstalledError` when DSPy is explicitly invoked, but continues operating deterministic features normally.
-- If `dspy.model` is missing or temperature is outside `[0.0, 2.0]`, a `ConfigurationError` is raised on startup.
-- If DSPy inference times out, raises an unhandled exception, or returns confidence below `confidence_threshold`, ToolForge automatically falls back to `StaticToolMapper`.
+- A model is optional in project configuration. Optimization requires a configured model. A temperature outside `[0.0, 2.0]` raises a `ConfigurationError`.
+- The default DSPy mapper falls back to `StaticToolMapper` on inference errors or confidence below `confidence_threshold`. A timeout requires the configured runtime to surface an error.

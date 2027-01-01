@@ -8,20 +8,13 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from toolforge.intelligence._dspy import load_dspy
 from toolforge.intelligence.errors import DSPyNotInstalledError
 from toolforge.intelligence.models import ToolRiskLevel
 from toolforge.validation import validate_tool_arguments
 
 if TYPE_CHECKING:
     from toolforge.registry import Tool
-
-try:
-    import dspy
-
-    _HAS_DSPY = True
-except ImportError:
-    dspy = None
-    _HAS_DSPY = False
 
 
 @dataclass
@@ -276,7 +269,8 @@ def to_dspy_tool(
     Raises:
         DSPyNotInstalledError: If DSPy is not installed.
     """
-    if not _HAS_DSPY or dspy is None:
+    dspy = load_dspy()
+    if dspy is None:
         raise DSPyNotInstalledError(
             "Converting to a DSPy Tool requires 'dspy'. "
             "Install it via 'pip install \"mcptoolforge[dspy]\"'."

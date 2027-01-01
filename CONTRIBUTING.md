@@ -98,14 +98,11 @@ class CustomToolMapper(ToolMapper):
 
 Register your mapper in `toolforge.intelligence.mapper` and add unit tests under `tests/`.
 
-### How to Add a New Generator
-Generators transform registered `Tool` objects or `ToolMappingResult` instances into external formats (e.g. client SDK stubs, OpenAPI schemas, or agent definitions):
+### Dependency qualification
 
-1. Define a generator function or class in `toolforge.schema` or a new module under `toolforge.generators`.
-2. Accept a `Tool` or list of `Tool` / `ToolMappingResult` objects.
-3. Access `tool.name`, `tool.description`, `tool.input_schema`, and `tool.semantics` (if enriched).
-4. Return the generated schema dictionary or formatted code string.
-5. Provide tests verifying generation from standard tool definitions and edge-case parameter signatures.
+See [Testing](docs/testing.md) for the locked minimum and current profiles,
+subprocess-aware coverage, and verification of the built wheel and source
+distribution.
 
 ---
 

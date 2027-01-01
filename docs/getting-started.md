@@ -49,7 +49,7 @@ python server.py
 
 Or run via the built-in CLI:
 ```bash
-toolforge run server.py
+toolforge run --file server.py
 ```
 
 ---

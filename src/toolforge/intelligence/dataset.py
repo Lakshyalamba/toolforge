@@ -4,15 +4,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from toolforge.intelligence._dspy import load_dspy
 from toolforge.intelligence.errors import DatasetValidationError, DSPyNotInstalledError
-
-try:
-    import dspy
-
-    _HAS_DSPY = True
-except ImportError:
-    dspy = None
-    _HAS_DSPY = False
 
 
 @dataclass
@@ -88,7 +81,8 @@ class MappingExample:
 
     def to_dspy_example(self) -> Any:
         """Convert this example to a DSPy Example instance configured with inputs."""
-        if not _HAS_DSPY or dspy is None:
+        dspy = load_dspy()
+        if dspy is None:
             raise DSPyNotInstalledError(
                 "Cannot convert to dspy.Example because 'dspy' is not installed."
             )
