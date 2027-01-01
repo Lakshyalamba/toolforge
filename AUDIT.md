@@ -71,3 +71,29 @@ Release readiness still depends on core CI repair, supported dependency bounds, 
 | A15 | New observation. A dataset row can omit `description`, but static evaluation supplies the resulting empty description as an explicit Tool description, causing registration to reject it. Reproduced while testing static evaluation. Track input normalization with A13 in Phase 6. |
 
 The first Phase 0.2 floor candidates were rejected. AnyIO 4.9/4.10 were affected by CVE-2026-63374 and CVE-2026-64847, fixed in 4.14.2. HTTPX2 2.6 and HTTPCore2 2.6 were affected by CVE-2026-84378 through CVE-2026-84382 across the two packages. The HTTPX2 2.12.0 profile resolved HTTPCore2 2.12.0 and cleared the scan. DSPy 3.5.0 installed orjson 3.13.0 and the advisory scan flagged CVE-2026-111182, CVE-2026-111186, CVE-2026-111189 and CVE-2026-120506. The advisory feed listed no patched orjson release for those reports. DSPy 3.5.1 omits orjson and avoids that dependency. The remote/TLS SDK findings are applicable when those upstream transport features are used. ToolForge’s tested stdio traffic does not call those remote paths. These are dependency advisory findings, and no vulnerability exploit was exercised. [AnyIO advisory](https://github.com/advisories/GHSA-82r6-8w77-94w6), [HTTPX2 advisory](https://github.com/advisories/GHSA-8xx6-hgc6-gc2m), [orjson advisory](https://github.com/advisories/GHSA-gxwc-9pfr-x84p)
+
+
+## Phase 0.2 R1 disposition
+
+- **AC-01 was reproduced and remediated locally.** The prior wheel accepted
+  Starlette 1.3.0 and python-multipart 0.0.29 in an ordinary resolver dry run.
+  MCP 2.x already installs these libraries. Published metadata now requires
+  Starlette >=1.3.1 and python-multipart >=0.0.31 to close the observed
+  transitive lower-bound gaps. The rebuilt wheel rejected each affected pin
+  with MCP 2.2.0 and 2.4.1, with and without DSPy. The qualified minimum
+  profile exercises the new floors. The current profile retains 1.11.2 and
+  0.0.37. [Starlette CVE-2026-54283](https://github.com/advisories/GHSA-82w8-qh3p-5jfq), [python-multipart CVE-2026-53538](https://github.com/advisories/GHSA-6jv3-5f52-599m), [CVE-2026-53539](https://github.com/advisories/GHSA-5rvq-cxj2-64vf), [CVE-2026-53540](https://github.com/advisories/GHSA-v9pg-7xvm-68hf)
+- **AC-02 was reproduced and remediated locally.** The prior auditor exited 0
+  for an empty input. `ci/audit_dependencies.py` now requires a nonempty
+  installed inventory and a complete matching scan with zero skips or known
+  advisories. It separates scanner stderr from sanitized evidence and fails
+  on scanner execution, network and format errors. Thirty-one adversarial
+  test cases plus real advisory and connection-failure controls exercised
+  the gate.
+- The 16 locked and 20 ordinary unlocked profile scans each included every
+  expected public package and found zero known advisories. These are
+  point-in-time findings about the measured installations.
+- **A04–A06 remain open.** Raw argument logging, exception exposure, trace
+  contamination and inconsistent authorization remain production release
+  blockers. The implementation changes in R1 are limited to dependency
+  metadata and validation tooling. Fresh independent acceptance is pending.

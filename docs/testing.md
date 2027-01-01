@@ -106,18 +106,28 @@ mocked runtime or mocked predictions and do not require provider credentials.
 uv sync --locked --python 3.11.17 --group minimum --group ci --extra dev
 uv pip check
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+export COVERAGE_FILE="$(mktemp -d)/.coverage"
+.venv/bin/python -m coverage erase
 .venv/bin/python -m coverage run -m pytest -p anyio.pytest_plugin
 .venv/bin/python -m coverage json -o coverage.json
 .venv/bin/python ci/check_coverage.py core coverage.json
-uv pip freeze | awk '/^[A-Za-z0-9_.-]+==/ && !/^mcptoolforge==/' > dependencies.txt
-.venv/bin/python -m pip_audit --no-deps --disable-pip -r dependencies.txt
+.venv/bin/python -I ci/audit_dependencies.py reports
 ```
 
 Repeat with `--group current`, with and without `--extra dspy`. Pass `dspy`
 to the coverage check when the extra is installed. The asyncio backend
 matches the shipped stdio runner. Core jobs skip only tests of actual DSPy
 objects or serialized DSPy state. Optional-dependency absence and broken
-install behavior are tested in subprocesses in both profiles.
+install behavior are tested in subprocesses in both profiles. Use a fresh
+coverage data path for every run. Reporting can merge an existing aggregate
+and child shards when a path is reused.
+
+The advisory gate derives expected pins from installed metadata in the
+qualified public-PyPI environment. It records the first-party
+`mcptoolforge` exclusion, checks every other installed name and version
+against the scanner output, and writes `reports/dependencies.txt` and
+`reports/advisories.json`. Empty inventories, missing or skipped packages,
+unresolved advisories and scanner failures stop the check.
 
 For package verification, build from a clean checkout with the locked backend.
 

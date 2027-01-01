@@ -28,13 +28,13 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
       - name: Install locked quality tools
-        run: uv sync --locked --python 3.11.17 --group current --extra dev --extra dspy
+        run: uv sync --locked --python 3.11.17 --group current --group ci --extra dev --extra dspy
       - name: Check formatting
         run: .venv/bin/ruff format --check .
       - name: Lint
         run: .venv/bin/ruff check .
       - name: Type check
-        run: .venv/bin/mypy src/toolforge
+        run: .venv/bin/mypy src/toolforge ci/audit_dependencies.py
 
   test:
     name: Tests (Python ${{ matrix.python }}, ${{ matrix.resolution }}, ${{ matrix.profile }})
@@ -60,6 +60,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
       - name: Install locked profile and verify resolved metadata
+        id: profile
         shell: bash
         run: |
           extras=(--extra dev)
@@ -69,18 +70,15 @@ jobs:
           .venv/bin/python -I -c 'import sys; from importlib.util import find_spec; assert (find_spec("dspy") is not None) == (sys.argv[1] == "dspy")' "$PROFILE"
           mkdir -p reports
           .venv/bin/python -VV > reports/python.txt
-          uv pip freeze | awk '/^[A-Za-z0-9_.-]+==/ && !/^mcptoolforge==/' > reports/dependencies.txt
       - name: Test and measure coverage
         run: |
+          .venv/bin/python -m coverage erase
           .venv/bin/python -m coverage run -m pytest -p anyio.pytest_plugin --junitxml=reports/pytest.xml
           .venv/bin/python -m coverage json -o reports/coverage.json
           .venv/bin/python ci/check_coverage.py "$PROFILE" reports/coverage.json
       - name: Audit the installed public dependencies
-        if: ${{ !cancelled() && hashFiles('reports/dependencies.txt') != '' }}
-        run: |
-          .venv/bin/python -m pip_audit --no-deps --disable-pip --progress-spinner off \
-            --vulnerability-service pypi --format json --output reports/advisories.json \
-            --requirement reports/dependencies.txt
+        if: ${{ !cancelled() && steps.profile.outcome == 'success' }}
+        run: .venv/bin/python -I ci/audit_dependencies.py reports
       - name: Save test, coverage and dependency evidence
         if: ${{ !cancelled() && hashFiles('reports/python.txt') != '' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

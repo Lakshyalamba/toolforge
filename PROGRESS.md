@@ -1,6 +1,6 @@
 # Phase 0 progress and handoff
 
-**Phase 0.1 approved. Phase 0.2 implemented and locally verified. Independent acceptance pending.**
+**Phase 0.2 R1 locally verified. Fresh independent acceptance pending. Phase 0.3 is on hold.**
 
 The audit began on `main` at `1e25a7757a086d458c780d3b766f2105b83e510e`, tree `0076f56952bb3c74a5ae745fb258f16a0c7777ff`. Phase 0.1 documents were originally workspace outputs only. Phase 0.2 brought them into the isolated `feat/toolforge-baseline-stabilization` worktree. The main checkout and its ignored local environments were preserved.
 
@@ -23,4 +23,40 @@ The audit began on `main` at `1e25a7757a086d458c780d3b766f2105b83e510e`, tree `0
 
 ## Independent acceptance and next approval
 
-Run the commands in [docs/testing.md](docs/testing.md) from a clean checkout of the feature branch and compare the results with [BASELINE.md](BASELINE.md). Confirm the 16 profiles, documented core-only skips, both per-profile coverage floors, clear advisory results, Twine validation, and installed wheel/sdist lifecycle checks. Review [PLANS.md](PLANS.md) for the Phase 0 release gate. Obtain maintainer approval of independent acceptance before Phase 0.3, merging or publishing.
+Reviewed the exact implementation commit `080fafe7ba0184241675b65831ebd9250fd25e1d`
+from fresh archives and environments. All 16 locked profiles passed their tests,
+coverage floors and public dependency scans. All eight fresh artifact installs
+and 24 installed CLI/stdio checks passed. The 3.14.2 fresh-run coverage was
+81.81% line / 73.39% branch in core and 85.61% / 76.05% with DSPy, below the
+earlier reported figures and above the Phase 0.1 baselines.
+
+The built wheel still resolves with known-affected Starlette 1.3.0 and
+python-multipart 0.0.29 when the CI lock is absent. The advisory workflow
+also accepts a zero-package inventory. Both are acceptance blockers. Fix the
+released constraints, make the inventory gate fail closed, correct the coverage
+record and submit the new revision for independent re-review. The synthetic
+logging, exception, trace and authorization findings remain production release
+blockers. Hosted CI was not run.
+
+The full independent review is in `PHASE_0_2_ACCEPTANCE.md` in the review outputs.
+This is a documentation-only handoff; the implementation branch tip is unchanged.
+
+
+## Phase 0.2 R1 remediation
+
+Both independent findings were reproduced against `080fafe7ba0184241675b65831ebd9250fd25e1d`.
+The new wheel excludes the affected Starlette and python-multipart pins.
+The advisory gate now checks complete installed inventories and rejects
+empty, mismatched, skipped, malformed or failed scans. The 16 locked
+profiles passed, and 20 ordinary unlocked installs passed metadata checks,
+runtime smoke tests and complete advisory scans. The eight locked artifact
+installations and 24 installed CLI/stdio checks passed.
+
+Fresh Python 3.14.2 coverage remained 81.81% line / 73.39% branch for core
+and 85.61% / 76.05% for DSPy. A scratch replay reproduced the previously
+inflated figures by reusing an aggregate coverage file. CI now erases
+coverage data before measurement. The thresholds and measured source
+remain the same.
+
+See `PHASE_0_2_R1_REPORT.md` in the review outputs. Hosted CI has no run
+evidence for this work. Wait for a fresh independent review before Phase 0.3.

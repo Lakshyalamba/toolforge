@@ -4,40 +4,40 @@ requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version < '3.12' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version < '3.12' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version < '3.12' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version < '3.12' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version < '3.12' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version < '3.12' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version < '3.12' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version < '3.12' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
 ]
 conflicts = [[
@@ -61,11 +61,11 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
     "python_full_version < '3.12'",
 ]
@@ -85,17 +85,17 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version < '3.12' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -861,8 +861,8 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version < '3.12' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -881,11 +881,11 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
     "python_full_version < '3.12'",
 ]
@@ -909,17 +909,17 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version < '3.12' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -970,8 +970,8 @@ name = "importlib-metadata"
 version = "10.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "lazy-importer", marker = "(python_full_version < '3.14' and sys_platform != 'emscripten') or (python_full_version < '3.12' and sys_platform == 'emscripten') or (python_full_version >= '3.12' and extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum') or (sys_platform != 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
-    { name = "zipp", marker = "(python_full_version < '3.14' and sys_platform != 'emscripten') or (python_full_version < '3.12' and sys_platform == 'emscripten') or (python_full_version >= '3.12' and extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum') or (sys_platform != 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
+    { name = "lazy-importer", marker = "python_full_version < '3.12' or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
+    { name = "zipp", marker = "python_full_version < '3.12' or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a6/91/0ef39e4ef4407de276289a3759977ac3a8cc546f59c55d725750eae3f41b/importlib_metadata-10.2.0.tar.gz", hash = "sha256:9413a2029fd9ca5669d27f1386071bbfe3c7ebca0545692ec975088241fe1d79", size = 72457, upload-time = "2026-11-09T19:09:10.915Z" }
 wheels = [
@@ -1101,7 +1101,7 @@ name = "librt"
 version = "0.17.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "mypy-extensions" },
+    { name = "mypy-extensions", marker = "python_full_version < '3.15' or platform_python_implementation != 'PyPy' or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ed/82/9b31a8cd0fe33fde43132f43d2dab766976afc0d3d0763ea6082c4385b22/librt-0.17.0.tar.gz", hash = "sha256:fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b", size = 240190, upload-time = "2026-11-19T14:10:49.327Z" }
 wheels = [
@@ -1246,11 +1246,11 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
     "python_full_version < '3.12'",
 ]
@@ -1262,10 +1262,10 @@ dependencies = [
     { name = "opentelemetry-api", marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "pydantic", marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "pyjwt", extra = ["crypto"], marker = "extra == 'group-12-mcptoolforge-minimum'" },
-    { name = "python-multipart", marker = "extra == 'group-12-mcptoolforge-minimum'" },
+    { name = "python-multipart", version = "0.0.31", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "pywin32", marker = "(sys_platform == 'win32' and extra == 'group-12-mcptoolforge-minimum') or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
     { name = "sse-starlette", marker = "extra == 'group-12-mcptoolforge-minimum'" },
-    { name = "starlette", marker = "extra == 'group-12-mcptoolforge-minimum'" },
+    { name = "starlette", version = "1.3.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "typing-extensions", marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "typing-inspection", marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "uvicorn", marker = "(sys_platform != 'emscripten' and extra == 'group-12-mcptoolforge-minimum') or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
@@ -1282,17 +1282,17 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version < '3.12' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -1303,10 +1303,10 @@ dependencies = [
     { name = "opentelemetry-api", marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
     { name = "pydantic", marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
     { name = "pyjwt", extra = ["crypto"], marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
-    { name = "python-multipart", marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
+    { name = "python-multipart", version = "0.0.37", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
     { name = "pywin32", marker = "(sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current') or (sys_platform == 'win32' and extra != 'group-12-mcptoolforge-minimum') or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
     { name = "sse-starlette", marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
-    { name = "starlette", marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
+    { name = "starlette", version = "1.11.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
     { name = "typing-extensions", marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
     { name = "typing-inspection", marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
     { name = "uvicorn", marker = "(sys_platform != 'emscripten' and extra == 'group-12-mcptoolforge-current') or (sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-minimum') or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
@@ -1323,11 +1323,11 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
     "python_full_version < '3.12'",
 ]
@@ -1347,17 +1347,17 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version < '3.12' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -1380,6 +1380,10 @@ dependencies = [
     { name = "httpx2", version = "2.18.4", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
     { name = "mcp", version = "2.2.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "mcp", version = "2.4.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
+    { name = "python-multipart", version = "0.0.31", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
+    { name = "python-multipart", version = "0.0.37", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
+    { name = "starlette", version = "1.3.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
+    { name = "starlette", version = "1.11.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
 ]
 
 [package.optional-dependencies]
@@ -1397,6 +1401,7 @@ dspy = [
 [package.dev-dependencies]
 ci = [
     { name = "coverage" },
+    { name = "packaging" },
     { name = "pip-audit" },
 ]
 ci-build = [
@@ -1411,6 +1416,8 @@ minimum = [
     { name = "anyio", version = "4.14.2", source = { registry = "https://pypi.org/simple" } },
     { name = "httpx2", version = "2.12.0", source = { registry = "https://pypi.org/simple" } },
     { name = "mcp", version = "2.2.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "python-multipart", version = "0.0.31", source = { registry = "https://pypi.org/simple" } },
+    { name = "starlette", version = "1.3.1", source = { registry = "https://pypi.org/simple" } },
 ]
 
 [package.metadata]
@@ -1422,7 +1429,9 @@ requires-dist = [
     { name = "mcp", specifier = ">=2.2,<3" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0" },
+    { name = "python-multipart", specifier = ">=0.0.31" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.1.0" },
+    { name = "starlette", specifier = ">=1.3.1" },
     { name = "twine", marker = "extra == 'dev'", specifier = ">=4.0.0" },
 ]
 provides-extras = ["dev", "dspy"]
@@ -1430,6 +1439,7 @@ provides-extras = ["dev", "dspy"]
 [package.metadata.requires-dev]
 ci = [
     { name = "coverage", specifier = ">=7.18.1" },
+    { name = "packaging", specifier = ">=24.2" },
     { name = "pip-audit", specifier = ">=2.10.1" },
 ]
 ci-build = [{ name = "hatchling", specifier = "==1.33.0" }]
@@ -1442,6 +1452,8 @@ minimum = [
     { name = "anyio", specifier = "==4.14.2" },
     { name = "httpx2", specifier = "==2.12.0" },
     { name = "mcp", specifier = "==2.2.0" },
+    { name = "python-multipart", specifier = "==0.0.31" },
+    { name = "starlette", specifier = "==1.3.1" },
 ]
 
 [[package]]
@@ -2021,8 +2033,44 @@ wheels = [
 
 [[package]]
 name = "python-multipart"
+version = "0.0.31"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
+    "python_full_version < '3.12'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/64/7e/9b35ad8f3d9ca680f7c87a88f19612fdd8da9796c4d3b46e560ac79dcc4a/python_multipart-0.0.31.tar.gz", hash = "sha256:fc631183bb13e56db3158a4909908dfb2e23565286744e798241e63750e5d680", size = 46689, upload-time = "2026-06-04T08:27:49.014Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/1e/7f7f299527a5a8ad90acd5f2f78dfa6c8495c6301a3205106ea68a84de96/python_multipart-0.0.31-py3-none-any.whl", hash = "sha256:8408153d68a9773291fc1da39a8b85a50044bddbabd2dd72e9229776b7b15e28", size = 29996, upload-time = "2026-06-04T08:27:47.804Z" },
+]
+
+[[package]]
+name = "python-multipart"
 version = "0.0.37"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.12' and sys_platform != 'win32'",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz", hash = "sha256:fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808", size = 57044, upload-time = "2026-12-18T14:58:26.201Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl", hash = "sha256:d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd", size = 33830, upload-time = "2026-12-18T14:58:25Z" },
@@ -2480,34 +2528,34 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-12-mcptoolforge-current' and extra != 'group-12-mcptoolforge-minimum'",
 ]
@@ -2672,7 +2720,8 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio", version = "4.14.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
     { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
-    { name = "starlette" },
+    { name = "starlette", version = "1.3.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
+    { name = "starlette", version = "1.11.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/36/52/46ebdd901cbd91ff03a000a10ab632d2b97a57aff59c712e981f23f24ee8/sse_starlette-5.0.1.tar.gz", hash = "sha256:78e5b6f2924cc1a2879421048b418fad44e67ed3a099f27154a2ba3628976990", size = 74255, upload-time = "2026-12-30T10:39:13.082Z" }
 wheels = [
@@ -2681,12 +2730,51 @@ wheels = [
 
 [[package]]
 name = "starlette"
-version = "1.11.2"
+version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten'",
+    "python_full_version < '3.12'",
+]
 dependencies = [
     { name = "anyio", version = "4.14.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-minimum'" },
+    { name = "typing-extensions", marker = "(python_full_version < '3.13' and extra == 'group-12-mcptoolforge-minimum') or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/eb/e3/7c1dc7381d9f8ab7d854328ebfa884e62cb3f3d8549ddfd37c7814f42afa/starlette-1.3.1.tar.gz", hash = "sha256:05d0213193f2fbaae60e2ecb593b4add4262ad4e46536b54abe36f11a71724e0", size = 2703240, upload-time = "2026-06-12T09:23:11.602Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ec/bb/2799cc2ede3ed41131f8975621e7213dfc7ef4acbbaadfa440f32500c370/starlette-1.3.1-py3-none-any.whl", hash = "sha256:c7372aae11c3c3f26a42df7bd626cec2f47d03483d261d369516a615a53714c6", size = 73632, upload-time = "2026-06-12T09:23:10.017Z" },
+]
+
+[[package]]
+name = "starlette"
+version = "1.11.2"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.12' and sys_platform != 'win32'",
+]
+dependencies = [
     { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-12-mcptoolforge-current' or extra != 'group-12-mcptoolforge-minimum'" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
+    { name = "typing-extensions", marker = "(python_full_version < '3.13' and extra == 'group-12-mcptoolforge-current') or (python_full_version < '3.13' and extra != 'group-12-mcptoolforge-minimum') or (extra == 'group-12-mcptoolforge-current' and extra == 'group-12-mcptoolforge-minimum')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz", hash = "sha256:1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc", size = 2752172, upload-time = "2026-12-19T14:19:32.972Z" }
 wheels = [

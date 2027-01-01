@@ -281,3 +281,61 @@ both resolutions on CPython 3.11.17. Eight clean installs and 24 installed
 smoke cases passed. CI evidence is local; hosted CI has not run for this
 work. See [docs/testing.md](docs/testing.md) for acceptance commands and
 [PROGRESS.md](PROGRESS.md) for release blockers.
+
+## Phase 0.2 R1 qualification
+
+The Phase 0.2 coverage reported above is historical. The clean independent
+and R1 runs are the comparable measurements. CPython 3.14.2 core measured
+2,473/3,023 lines (81.81%) and 662/902 branches (73.39%). DSPy measured
+2,588/3,023 lines (85.61%) and 686/902 branches (76.05%). Reversing
+collection order reproduced the same totals. Combining a fresh snapshot
+into a copy of the older aggregate recreated the higher historical
+figures exactly. The earlier runner reused the same coverage data path.
+The R1 procedure uses fresh data paths and CI runs `coverage erase`
+before collecting the parent and subprocess data. Coverage floors and
+source configuration did not change.
+
+| Resolution | AnyIO | MCP / types | HTTPX2 / HTTPCore2 | Starlette | python-multipart | DSPy, when enabled |
+| --- | --- | --- | --- | --- | --- | --- |
+| Minimum | 4.14.2 | 2.2.0 / 2.2.0 | 2.12.0 / 2.12.0 | 1.3.1 | 0.0.31 | 3.5.1 |
+| Current | 4.17.0 | 2.4.1 / 2.4.1 | 2.18.4 / 2.18.4 | 1.11.2 | 0.0.37 | 3.5.1 |
+
+All rows collected 243 tests. Zero tests failed. The existing twelve
+core-only skips still require real DSPy. The 31 new gate cases pass on
+every row.
+
+| CPython | Resolution | Mode | Passed | Skips | Line | Branch | Audited public packages |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 3.11.17 | current | core | 231 | 12 | 81.88% | 73.39% | 83 |
+| 3.11.17 | current | dspy | 243 | 0 | 85.67% | 76.05% | 92 |
+| 3.11.17 | minimum | core | 231 | 12 | 81.88% | 73.39% | 83 |
+| 3.11.17 | minimum | dspy | 243 | 0 | 85.67% | 76.05% | 92 |
+| 3.12.15 | current | core | 231 | 12 | 81.88% | 73.39% | 79 |
+| 3.12.15 | current | dspy | 243 | 0 | 85.67% | 76.05% | 88 |
+| 3.12.15 | minimum | core | 231 | 12 | 81.88% | 73.39% | 79 |
+| 3.12.15 | minimum | dspy | 243 | 0 | 85.67% | 76.05% | 88 |
+| 3.13.16 | current | core | 231 | 12 | 81.88% | 73.39% | 79 |
+| 3.13.16 | current | dspy | 243 | 0 | 85.67% | 76.05% | 88 |
+| 3.13.16 | minimum | core | 231 | 12 | 81.88% | 73.39% | 79 |
+| 3.13.16 | minimum | dspy | 243 | 0 | 85.67% | 76.05% | 88 |
+| 3.14.2 | current | core | 231 | 12 | 81.81% | 73.39% | 79 |
+| 3.14.2 | current | dspy | 243 | 0 | 85.61% | 76.05% | 88 |
+| 3.14.2 | minimum | core | 231 | 12 | 81.81% | 73.39% | 79 |
+| 3.14.2 | minimum | dspy | 243 | 0 | 85.61% | 76.05% | 88 |
+
+All 16 locked advisory scans matched every expected public dependency.
+The eight default wheel installs and eight explicit minimum-boundary wheel
+installs exercised the four CPython versions both with and without DSPy,
+without the CI lock. Four additional default sdist installs covered the
+3.11 and 3.14 endpoints in both modes. All 20 passed package metadata,
+CLI, in-process tool and dependency checks. Default resolution selected
+the current direct pins above. Each unlocked core scan audited 28 public
+packages and each unlocked DSPy scan audited 41. No known advisories or
+unexpected skips were reported. The previous Starlette 1.3.0 and
+python-multipart 0.0.29 pins were rejected independently in the rebuilt
+wheel at both MCP points and in both modes.
+
+Ruff, Mypy, actionlint, lock freshness, strict Twine, eight isolated
+artifact installs and 24 installed CLI and stdio cases passed locally.
+The adverse package control and connection-failure control returned nonzero.
+Hosted GitHub Actions execution remains unverified.
