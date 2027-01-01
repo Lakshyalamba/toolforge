@@ -1,6 +1,6 @@
 # Phase 0 progress and handoff
 
-**Phase 0.2 R2 verified locally. Fresh independent acceptance is pending.**
+**Phase 0.2 R2 independent acceptance returned CONDITIONAL PASS. Hosted CI is pending.**
 
 The audit began on `main` at `1e25a7757a086d458c780d3b766f2105b83e510e`, tree `0076f56952bb3c74a5ae745fb258f16a0c7777ff`. Phase 0.1 documents were originally workspace outputs only. Phase 0.2 brought them into the isolated `feat/toolforge-baseline-stabilization` worktree. The main checkout and its ignored local environments were preserved.
 
@@ -105,3 +105,27 @@ See `PHASE_0_2_R2_REPORT.md` in the review outputs for commands and
 qualification evidence. A04–A06 remain production release blockers.
 Fresh independent acceptance is required before advancing. Hosted CI
 and publication remain separate approval steps.
+
+## Phase 0.2 R2 independent acceptance
+
+Audited `ba07dba728b17e4ffb2d9bfde9ce0405388a6688` from a fresh archive.
+The security-first gate cleared Starlette 1.11.2 and python-multipart 0.0.36
+against the reviewed upstream evidence. Both artifacts enforce these floors,
+and 48 affected resolver combinations were rejected. The upstream policy
+blocked both former R1 pins even with a complete, clean PyPI response.
+All 43 advisory tests and 11 independent synthetic controls behaved as
+expected. Complete advisory scans passed in the 16 locked and 20 unlocked
+profiles.
+
+The locked suite collected 255 unique cases and reproduced 3,984 passes,
+96 expected core-only DSPy skips and zero failures across Python 3.11–3.14.
+Coverage, quality gates, eight clean artifact installs and 24 installed CLI
+and stdio checks passed locally. See `PHASE_0_2_R2_ACCEPTANCE.md` in the
+review outputs for the evidence and commands.
+
+The exact R2 commit is ready for GitHub branch publication and hosted CI
+verification after explicit maintainer approval. A feature-branch push alone
+does not trigger this workflow. Hosted Ubuntu CI remains unverified. Keep
+package publication and Phase 0.3 on hold. A04–A06 remain production blockers
+for raw arguments, internal exception text, cross-run traces and inconsistent
+authorization.
