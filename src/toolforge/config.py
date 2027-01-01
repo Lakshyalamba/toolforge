@@ -155,15 +155,15 @@ class DSPyConfig:
         if not self.enabled:
             return
 
-        try:
-            import dspy
-        except ImportError as e:
-            from toolforge.intelligence.errors import DSPyNotInstalledError
+        from toolforge.intelligence._dspy import load_dspy
+        from toolforge.intelligence.errors import DSPyNotInstalledError
 
+        dspy = load_dspy()
+        if dspy is None:
             raise DSPyNotInstalledError(
                 "DSPy is enabled in configuration, but 'dspy' is not installed. "
                 "Install it via 'pip install \"mcptoolforge[dspy]\"'."
-            ) from e
+            )
 
         if self.model:
             lm = dspy.LM(self.model, temperature=self.temperature)

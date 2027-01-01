@@ -394,11 +394,8 @@ def evaluate_command(
             sys.exit(1)
         project.config.dspy.configure_lm()
         mapper = DSPyToolMapper.from_config(project.config.dspy)
-    elif is_dspy_available():
-        import dspy
-
-        if dspy.settings.lm is not None:
-            mapper = DSPyToolMapper()
+    elif (dspy := sys.modules.get("dspy")) is not None and dspy.settings.lm is not None:
+        mapper = DSPyToolMapper()
 
     if mapper is None:
         mapper = StaticToolMapper()

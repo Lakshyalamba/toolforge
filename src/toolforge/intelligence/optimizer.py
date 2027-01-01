@@ -5,19 +5,10 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from toolforge.intelligence._dspy import load_dspy
 from toolforge.intelligence.dataset import MappingDataset, MappingExample
 from toolforge.intelligence.errors import DSPyNotInstalledError, OptimizationError
 from toolforge.intelligence.metrics import semantic_mapping_metric
-
-try:
-    import dspy
-    from dspy.teleprompt import BootstrapFewShot
-
-    _HAS_DSPY = True
-except ImportError:
-    dspy = None
-    BootstrapFewShot = None  # type: ignore[assignment, misc]
-    _HAS_DSPY = False
 
 if TYPE_CHECKING:
     from toolforge.intelligence.mapper.dspy_mapper import DSPyToolMapper
@@ -55,7 +46,7 @@ class MapperOptimizer:
         Returns:
             A new compiled DSPyToolMapper (if DSPyToolMapper was provided) or compiled module.
         """
-        if not _HAS_DSPY or dspy is None or BootstrapFewShot is None:
+        if load_dspy() is None:
             raise DSPyNotInstalledError(
                 "Optimization requires DSPy. Install via 'pip install \"mcptoolforge[dspy]\"'."
             )
@@ -82,6 +73,8 @@ class MapperOptimizer:
             raise OptimizationError(
                 f"Target module '{type(student).__name__}' is not a valid DSPy module."
             )
+
+        from dspy.teleprompt import BootstrapFewShot
 
         teleprompter = BootstrapFewShot(
             metric=self.metric,
@@ -154,7 +147,7 @@ def load_optimized_program(program_path: str | Path) -> Any:
     Returns:
         Loaded ToolEnricherModule instance.
     """
-    if not _HAS_DSPY:
+    if load_dspy() is None:
         raise DSPyNotInstalledError(
             "Loading a compiled program requires DSPy. "
             "Install via 'pip install \"mcptoolforge[dspy]\"'."

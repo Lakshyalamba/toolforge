@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from importlib.util import find_spec
 
 
 def run_cli(args: list[str]) -> subprocess.CompletedProcess:
@@ -107,5 +108,9 @@ def test_cli_evaluate_missing_dataset() -> None:
 
 def test_cli_optimize_missing_dataset() -> None:
     res = run_cli(["optimize", "--dataset", "/non/existent/dataset.json"])
-    assert res.returncode != 0
-    assert "Error loading training dataset" in res.stderr
+    assert res.returncode == 1
+    if find_spec("dspy") is None:
+        assert "Optimizing semantic tool mapping requires DSPy" in res.stderr
+        assert "mcptoolforge[dspy]" in res.stderr
+    else:
+        assert "Error loading training dataset" in res.stderr

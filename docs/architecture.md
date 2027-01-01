@@ -7,23 +7,13 @@ MCPToolForge bridges Python functions with the Model Context Protocol (MCP), pro
 ## End-to-End Pipeline
 
 ```text
-MCP Server (@server.tool)
-       │
-       ▼
-1. Tool Discovery & Parameter Introspection (inspect, type_hints)
-       │
-       ▼
-2. Schema Processing (toolforge.schema -> JSON Schema)
-       │
-       ▼
-3. Tool Mapping Layer (ToolMapper interface)
-       ├── Deterministic (StaticToolMapper) -> 1:1 Passthrough (0 tokens, ~0.01ms)
-       └── AI-Enhanced  (DSPyToolMapper)   -> Semantic enrichment, risk level, optimized docstrings
-       │
-       ▼
-4. Generation & Consumer Layer
-       ├── MCP JSON-RPC Server Transport (STDIO / SSE to Claude, Cursor, etc.)
-       └── DSPy Tool Adapter (to_dspy_tools -> ToolForgeAgent / ReAct)
+@server.tool / @server.resource / @server.prompt
+  -> registration and callable introspection
+  -> tool, resource and prompt registries
+  -> MCP adapter -> SDK stdio transport
+     Tool arguments are validated before the callable runs.
+  -> StaticToolMapper or DSPyToolMapper for inspection and evaluation
+  -> DSPyToolAdapter for agent tool execution
 ```
 
 ---
@@ -33,10 +23,10 @@ MCP Server (@server.tool)
 ### 1. `MCPServer` & Registry Layer
 - **`MCPServer`**: Main application lifecycle coordinator. Manages tools, resources, prompts, and server transport loops.
 - **Registries**: Internal maps (`tools`, `resources`, `prompts`) with fast indexed lookups and validation.
-- **Middleware Pipeline**: Onion-style wrappers for request timing, error handling, structured logging, and lifecycle events (`@server.on_startup`, `@server.on_shutdown`).
+- **Middleware Pipeline**: Onion-style wrappers for request timing, error handling, text logging, and lifecycle events (`@server.on_startup`, `@server.on_shutdown`).
 
 ### 2. Schema Generation (`toolforge.schema`)
-Introspects Python callables and type annotations to generate valid JSON Schema draft-07 parameter schemas without requiring Pydantic or manual schema definitions.
+Introspects callable annotations to generate a subset of JSON Schema. The emitted schemas omit a dialect declaration. Python argument validation separately uses the callable metadata. The audited schema and runtime differences are tracked in [AUDIT.md](../AUDIT.md).
 
 ### 3. Intelligence Layer (`toolforge.intelligence`)
 - **`ToolMapper`**: Base interface with `map_tool()`, `map_tools()`, and `resolve_ambiguity()`.
@@ -53,5 +43,4 @@ Introspects Python callables and type annotations to generate valid JSON Schema 
 ToolForge is designed for easy extensibility:
 
 1. **Custom Mappers**: Subclass `ToolMapper` to implement domain-specific tool understanding or integrate alternate AI frameworks.
-2. **Custom Generators**: Build generators in `toolforge.generators` to translate registered tools or enriched `ToolMappingResult` objects into OpenAPI specifications, TypeScript client SDKs, or CLI bindings.
-3. **Custom Middlewares**: Use `@server.middleware` to intercept calls before and after tool execution (e.g., for rate limiting, auth verification, or custom metrics).
+2. **Custom Middlewares**: Use `@server.middleware` to intercept calls before and after tool execution (e.g., for rate limiting, auth verification, or custom metrics).

@@ -9,7 +9,7 @@ A developer-friendly Python framework for creating, testing, and exposing Model 
 The Model Context Protocol (MCP) standardizes how LLM applications discover and invoke external tools, resources, and prompt templates. However, building MCP servers directly with raw protocol primitives often requires extensive boilerplate for JSON-RPC message handling, manual parameter schema drafting, and transport management.
 
 MCPToolForge provides:
-1. **Zero-Boilerplate Server Definition**: Define tools with standard Python functions, type annotations, and docstrings. ToolForge automatically derives standard JSON Schemas and handles STDIO/SSE transports.
+1. **Zero-Boilerplate Server Definition**: Define tools with standard Python functions, type annotations, and docstrings. ToolForge automatically derives standard JSON Schemas and serves them over standard input and output (stdio).
 2. **In-Process Testing**: Validate tools, resources, and prompts locally with `MCPTestClient` without launching subprocesses.
 3. **Optional DSPy Semantic Intelligence**: Augment deterministic tool registries with semantic understanding, operational risk classification (`safe`, `idempotent`, `destructive`, `financial`), prompt-optimized descriptions, few-shot compilation, and intelligent tool selection.
 
@@ -56,7 +56,7 @@ if __name__ == "__main__":
 
 Run the server directly or using the CLI:
 ```bash
-toolforge run server.py
+toolforge run --file server.py
 ```
 
 ---
@@ -68,7 +68,7 @@ ToolForge includes a built-in CLI for server management, inspection, and intelli
 | Command | Description |
 | :--- | :--- |
 | `toolforge init [DIR]` | Scaffold a new ToolForge project. |
-| `toolforge run [FILE]` | Start the MCP server transport loop. |
+| `toolforge run [--file FILE]` | Start the MCP server transport loop. |
 | `toolforge list` | List all registered tools, resources, and prompts. |
 | `toolforge inspect [NAME]` | Inspect schemas and metadata for a specific tool. |
 | `toolforge map [NAME]` | Inspect semantic understanding and classifications. |
@@ -96,6 +96,8 @@ confidence_threshold = 0.6
 ```
 
 ---
+
+The qualified CI profiles cover CPython 3.11 through 3.14. Core installs do not require DSPy. The optional extra uses DSPy 3.5.1 or a compatible 3.5 patch release. See [Testing](docs/testing.md) for the locked minimum and current profiles.
 
 ## Documentation
 

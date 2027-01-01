@@ -5,6 +5,7 @@ import time
 from types import SimpleNamespace
 from typing import Any
 
+from toolforge.intelligence._dspy import load_dspy
 from toolforge.intelligence.benchmark.dataset import get_default_benchmark_dataset
 from toolforge.intelligence.benchmark.models import (
     BenchmarkComparison,
@@ -75,15 +76,11 @@ class BenchmarkRunner:
 
         lm = None
         start_hist_len = 0
-        if track_lm:
-            try:
-                import dspy
-
-                lm = getattr(dspy.settings, "lm", None)
-                if lm is not None and hasattr(lm, "history"):
-                    start_hist_len = len(lm.history)
-            except ImportError:
-                pass
+        dspy = load_dspy() if track_lm else None
+        if dspy is not None:
+            lm = getattr(dspy.settings, "lm", None)
+            if lm is not None and hasattr(lm, "history"):
+                start_hist_len = len(lm.history)
 
         latencies_ms: list[float] = []
         scores: list[float] = []

@@ -9,28 +9,11 @@ ToolForge includes an optional intelligence layer powered by [DSPy](https://gith
 ToolForge keeps all protocol-level operations deterministic. JSON schema generation, transport handling, and local registration never require an LLM:
 
 ```text
-MCP Server
-  │
-  ▼
-Tool Discovery & Parameter Introspection
-  │
-  ▼
-JSON Schema Processing
-  │
-  ├─────────────────────────────────────────────────┐
-  │ (DSPy Disabled or Fallback)                    │ (DSPy Enabled)
-  ▼                                                 ▼
-StaticToolMapper (1:1 Passthrough)         DSPyToolMapper
-                                                    │
-                                            ┌───────┴───────┐
-                                            ▼               ▼
-                                       ToolEnricher   ToolDisambiguator
-                                            │
-                                            ▼
-                                   ToolMappingResult (Semantics + Risk)
-  ┌─────────────────────────────────────────────────┤
-  ▼                                                 ▼
-MCP Protocol Serving                     DSPyToolAdapter / ToolForgeAgent
+ToolForge registry and annotation-derived schemas
+  -> MCP protocol serving over stdio
+  -> StaticToolMapper for deterministic mapping
+  -> DSPyToolMapper for optional enrichment and disambiguation
+  -> DSPyToolAdapter and ToolForgeAgent for optional agent execution
 ```
 
 ---
@@ -47,7 +30,7 @@ DSPy programs in ToolForge are defined using declarative typed signatures:
    - Outputs: `domain` (service), `category` (operation), `risk_level` (`safe`, `idempotent`, `destructive`, `financial`, `unknown`), `rationale`
 3. **`SemanticMappingSignature`**:
    - Inputs: `intent`, `candidate_tools`
-   - Outputs: `selected_tool`, `confidence`, `arguments`
+   - Outputs: `selected_tool`, `confidence`, `rationale` and `extracted_arguments`
 
 ---
 
@@ -73,7 +56,7 @@ DSPy programs in ToolForge are defined using declarative typed signatures:
 
 ## Offline Optimization (Few-Shot Compilation)
 
-ToolForge can compile optimized mapping programs using DSPy teleprompters (such as `BootstrapFewShot`):
+ToolForge can compile mapping programs from a local dataset using DSPy teleprompters such as `BootstrapFewShot`. The optimizer requires a configured LM, which may be local or provider-backed.
 
 ```bash
 toolforge optimize --dataset dataset.json --output models/compiled_mapper.json
@@ -90,7 +73,7 @@ compiled_program_path = "models/compiled_mapper.json"
 
 ## DSPy Agent & Tool Adapter
 
-Expose ToolForge-generated MCP tools directly into DSPy ReAct/Predict agents without breaking existing signatures:
+Use the optional DSPy runtime to adapt registered tools for a ReAct agent:
 
 ```python
 import dspy
@@ -111,17 +94,18 @@ def search_database(query: str) -> list[str]:
 dspy_tools = to_dspy_tools(server.tools)
 
 # Execute via ToolForgeAgent
-agent = ToolForgeAgent(tools=server.tools)
+# Configure a compatible DSPy LM before calling run.
+agent = ToolForgeAgent(server_or_tools=server.tools)
 result = agent.run("Find records matching 'user_account'")
-print("Selected Tool:", result.selected_tool)
-print("Execution Result:", result.output)
+print("Tools used", result.tools_used)
+print("Response", result.response)
 ```
 
 ---
 
 ## Quantitative Benchmarking
 
-Measure performance side-by-side using the reproducible benchmark suite:
+The benchmark compares semantic mapping on a small dataset. Its current scoring and reporting limitations are recorded in [AUDIT.md](../AUDIT.md).
 
 ```bash
 toolforge benchmark --output-json results.json --output-csv results.csv

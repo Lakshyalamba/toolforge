@@ -125,9 +125,7 @@ def test_dspy_tool_adapter_runtime_exception() -> None:
     assert "division by zero" in trace.last.error
 
 
-def test_to_dspy_tool_and_convenience_methods() -> None:
-    dspy = pytest.importorskip("dspy")
-
+def test_to_dspy_tool_and_convenience_methods(dspy_runtime) -> None:
     def echo(msg: str) -> str:
         """Echo a message."""
         return msg
@@ -135,14 +133,12 @@ def test_to_dspy_tool_and_convenience_methods() -> None:
     tool = Tool(fn=echo, name="echo")
     dspy_tool = tool.as_dspy_tool()
 
-    assert isinstance(dspy_tool, dspy.Tool)
+    assert isinstance(dspy_tool, dspy_runtime.Tool)
     assert dspy_tool.name == "echo"
     assert dspy_tool(msg="hello") == "hello"
 
 
-def test_to_dspy_tools_from_server() -> None:
-    dspy = pytest.importorskip("dspy")
-
+def test_to_dspy_tools_from_server(dspy_runtime) -> None:
     server = MCPServer("agent_test_server")
 
     @server.tool
@@ -159,7 +155,7 @@ def test_to_dspy_tools_from_server() -> None:
     dspy_tools = server.as_dspy_tools(trace=trace)
 
     assert len(dspy_tools) == 2
-    assert all(isinstance(t, dspy.Tool) for t in dspy_tools)
+    assert all(isinstance(t, dspy_runtime.Tool) for t in dspy_tools)
 
     # Execute tools and check shared trace
     res1 = dspy_tools[0](a=10, b=5)
@@ -191,6 +187,7 @@ def test_agent_result_properties() -> None:
     assert data["success"] is True
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_toolforge_agent_initialization_and_run() -> None:
     server = MCPServer("calc_server")
 
@@ -221,6 +218,7 @@ def test_toolforge_agent_initialization_and_run() -> None:
     assert result.tool_calls[0].result == 15
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_toolforge_agent_error_handling() -> None:
     server = MCPServer("fail_server")
 
@@ -352,6 +350,7 @@ def test_create_risk_level_safety_gate() -> None:
     assert custom_gate(t_destructive, {}) is True
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_toolforge_agent_with_safety_gate() -> None:
     server = MCPServer("safe_agent_server")
 

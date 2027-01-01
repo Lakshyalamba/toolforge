@@ -3,6 +3,7 @@ import json
 import logging
 from typing import Any
 
+from toolforge.intelligence._dspy import load_dspy
 from toolforge.intelligence.errors import DSPyNotInstalledError, ToolMappingError
 from toolforge.intelligence.mapper.base import ToolMapper
 from toolforge.intelligence.mapper.static import StaticToolMapper
@@ -50,25 +51,21 @@ class DSPyToolMapper(ToolMapper):
         if self._enricher is not None and self._disambiguator is not None:
             return
 
-        try:
-            import dspy  # noqa: F401
-
-            from toolforge.intelligence.modules import (
-                ToolDisambiguatorModule,
-                ToolEnricherModule,
-            )
-
-            if self._enricher is None:
-                self._enricher = ToolEnricherModule()
-            if self._disambiguator is None:
-                self._disambiguator = ToolDisambiguatorModule()
-        except (ImportError, DSPyNotInstalledError):
+        if load_dspy() is None:
             if self.strict:
                 raise DSPyNotInstalledError(
                     "DSPy is not installed. Install it via 'pip install \"mcptoolforge[dspy]\"'."
-                ) from None
+                )
             self._enricher = None
             self._disambiguator = None
+            return
+
+        from toolforge.intelligence.modules import ToolDisambiguatorModule, ToolEnricherModule
+
+        if self._enricher is None:
+            self._enricher = ToolEnricherModule()
+        if self._disambiguator is None:
+            self._disambiguator = ToolDisambiguatorModule()
 
     @property
     def is_dspy_ready(self) -> bool:

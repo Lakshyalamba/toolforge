@@ -14,7 +14,9 @@ try:
     import dspy
 
     _HAS_DSPY = True
-except ImportError:
+except ModuleNotFoundError as exc:
+    if exc.name != "dspy":
+        raise
     dspy = None
     _HAS_DSPY = False
 

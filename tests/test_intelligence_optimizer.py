@@ -91,6 +91,7 @@ def test_mapping_evaluator_empty_dataset() -> None:
     assert res.mean_score == 0.0
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_save_and_load_optimized_program(tmp_path: Path) -> None:
     from toolforge.intelligence.modules import ToolEnricherModule
 
@@ -118,11 +119,13 @@ def test_save_program_invalid_module() -> None:
         save_optimized_program("not_a_module", "path.json")
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_load_program_not_found() -> None:
     with pytest.raises(FileNotFoundError):
         load_optimized_program("/non/existent/path/prog.json")
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_dspy_tool_mapper_from_compiled(tmp_path: Path) -> None:
     from toolforge.intelligence.modules import ToolEnricherModule
 
@@ -155,6 +158,7 @@ def test_dspy_tool_mapper_from_compiled(tmp_path: Path) -> None:
     assert res.effective_description == "Improved doc"
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_dspy_tool_mapper_from_config(tmp_path: Path) -> None:
     from toolforge.intelligence.modules import ToolEnricherModule
 
@@ -184,6 +188,7 @@ def test_dspy_tool_mapper_from_config(tmp_path: Path) -> None:
         DSPyToolMapper.from_config(bad_cfg, strict=True)
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_mapper_optimizer_empty_trainset() -> None:
     optimizer = MapperOptimizer()
     mapper = DSPyToolMapper()
@@ -191,6 +196,7 @@ def test_mapper_optimizer_empty_trainset() -> None:
         optimizer.compile(mapper, trainset=[])
 
 
+@pytest.mark.usefixtures("dspy_runtime")
 def test_mapper_optimizer_invalid_student() -> None:
     optimizer = MapperOptimizer()
     with pytest.raises(OptimizationError, match="not a valid DSPy module"):
