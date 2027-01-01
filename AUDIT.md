@@ -97,3 +97,34 @@ The first Phase 0.2 floor candidates were rejected. AnyIO 4.9/4.10 were affected
   contamination and inconsistent authorization remain production release
   blockers. The implementation changes in R1 are limited to dependency
   metadata and validation tooling. Fresh independent acceptance is pending.
+
+## Phase 0.2 R2 disposition
+
+The R1 wheel was reproduced accepting Starlette 1.3.1 even though the
+maintainer's advisories identify it as affected. The PyPI audit returned
+no findings for that version during independent acceptance. R2 raises
+the published Starlette floor to `>=1.11.2` and pins the minimum profile
+to 1.11.2. The same upstream review found three published advisories that
+cover the previous python-multipart minimum of 0.0.31. R2 raises its floor
+to `>=0.0.36` and pins 0.0.36 in the minimum profile.
+
+| Starlette advisory | Affected versions | First patched |
+| --- | --- | --- |
+| [GHSA-g2cf-gvmv-xqv6](https://github.com/Kludex/starlette/security/advisories/GHSA-g2cf-gvmv-xqv6) | `>=0.12.5,<1.11.0` | `1.11.0` |
+| [GHSA-r9ph-x68w-rx5r](https://github.com/Kludex/starlette/security/advisories/GHSA-r9ph-x68w-rx5r) | `>=0.1.3,<1.11.1` | `1.11.1` |
+| [GHSA-c375-xmjr-3hg8](https://github.com/Kludex/starlette/security/advisories/GHSA-c375-xmjr-3hg8) | `>=0.8.5,<1.11.2` | `1.11.2` |
+| [GHSA-x93w-7jmp-whwp](https://github.com/Kludex/starlette/security/advisories/GHSA-x93w-7jmp-whwp) | `>=0.1.8,<1.11.2` | `1.11.2` |
+
+| python-multipart advisory | Affected versions | First patched |
+| --- | --- | --- |
+| [GHSA-qj86-fwff-p8c8](https://github.com/Kludex/python-multipart/security/advisories/GHSA-qj86-fwff-p8c8) | `<0.0.35` | `0.0.35` |
+| [GHSA-2mhv-3mch-9wvq](https://github.com/Kludex/python-multipart/security/advisories/GHSA-2mhv-3mch-9wvq) | `>=0.0.7,<0.0.35` | `0.0.35` |
+| [GHSA-v2qr-c7qm-5hwr](https://github.com/Kludex/python-multipart/security/advisories/GHSA-v2qr-c7qm-5hwr) | `<0.0.36` | `0.0.36` |
+
+The versioned release policy applies the upstream patched versions to the
+installed inventory independently of PyPI. The gate requires a complete clean
+scan as well as a clean policy result. A live PyPI control returned no
+findings for either R1 pin. The release policy rejected both. These are
+dependency findings for HTTP features in the SDK's dependency stack.
+ToolForge's qualified runner uses stdio. A04–A06 still block production
+safety claims for sensitive or privileged workflows.

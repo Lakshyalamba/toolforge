@@ -24,15 +24,27 @@ def dependency(name, version, advisories=None):
 
 ALPHA = dependency("first-lib", "1.1")
 BETA = dependency("second-lib", "2.0")
+MULTIPART = dependency("python-multipart", "0.0.36")
+STARLETTE = dependency("starlette", "1.11.2")
 
 
 @pytest.fixture
 def run_gate(tmp_path, monkeypatch, capsys):
-    def execute(scan, *, installed=None, returncode=0, invoke=True):
+    def execute(
+        scan,
+        *,
+        installed=None,
+        returncode=0,
+        invoke=True,
+        starlette_version="1.11.2",
+        multipart_version="0.0.36",
+    ):
         if installed is None:
             installed = [
                 distribution("First_Lib", "1.1"),
                 distribution("second-lib", "2.0"),
+                distribution("python_multipart", multipart_version),
+                distribution("Starlette", starlette_version),
                 distribution("MCPToolForge", "0.1.0"),
             ]
         report_dir = tmp_path / "reports"
@@ -46,7 +58,10 @@ def run_gate(tmp_path, monkeypatch, capsys):
             assert "--strict" in args
             assert "PIP_AUDIT_FORMAT" not in env
             pins = Path(args[args.index("--requirement") + 1])
-            assert pins.read_text(encoding="utf-8") == "first-lib==1.1\nsecond-lib==2.0\n"
+            assert pins.read_text(encoding="utf-8") == (
+                f"first-lib==1.1\npython-multipart=={multipart_version}\n"
+                f"second-lib==2.0\nstarlette=={starlette_version}\n"
+            )
             if isinstance(scan, Exception):
                 raise scan
             stdout = scan if isinstance(scan, bytes) else json.dumps(scan).encode()
@@ -65,13 +80,19 @@ def run_gate(tmp_path, monkeypatch, capsys):
 
 
 def test_complete_clean_audit(run_gate):
-    code, report, stderr = run_gate({"dependencies": [BETA, ALPHA]})
+    code, report, stderr = run_gate({"dependencies": [BETA, STARLETTE, ALPHA, MULTIPART]})
 
     assert code == 0
     assert report["status"] == "passed"
     assert stderr == ""
-    assert report["expected_count"] == 2
-    assert [row["name"] for row in report["dependencies"]] == ["first-lib", "second-lib"]
+    assert report["expected_count"] == 4
+    assert report["policy_violations"] == []
+    assert [row["name"] for row in report["dependencies"]] == [
+        "first-lib",
+        "python-multipart",
+        "second-lib",
+        "starlette",
+    ]
     assert report["excluded"][0]["name"] == "mcptoolforge"
     assert report["excluded"][0]["reason"]
 
@@ -94,9 +115,9 @@ def test_empty_public_inventory_fails_without_scanning(run_gate, installed):
 @pytest.mark.parametrize(
     ("scan", "message"),
     [
-        ({"dependencies": []}, "missing first-lib, second-lib"),
-        ({"dependencies": [ALPHA]}, "missing second-lib"),
-        ({"dependencies": [ALPHA, dependency("second-lib", "2.1")]}, "expected 2.0"),
+        ({"dependencies": []}, "missing first-lib, python-multipart, second-lib, starlette"),
+        ({"dependencies": [ALPHA, MULTIPART, STARLETTE]}, "missing second-lib"),
+        ({"dependencies": [ALPHA, STARLETTE, dependency("second-lib", "2.1")]}, "expected 2.0"),
         ({"dependencies": [ALPHA, dependency("second-lib", "invalid")]}, "invalid package name"),
         ({"dependencies": [ALPHA, {"name": "second-lib"}]}, "name and version"),
         (
@@ -134,7 +155,7 @@ def test_incomplete_or_malformed_scan_fails_closed(run_gate, scan, message):
 @pytest.mark.parametrize(
     ("scan", "exit_code", "message"),
     [
-        ({"dependencies": [ALPHA, BETA]}, 7, "execution failed (exit 7)"),
+        ({"dependencies": [ALPHA, BETA, MULTIPART, STARLETTE]}, 7, "execution failed (exit 7)"),
         (b"", 2, "Check scanner execution and PyPI connectivity"),
         (b'{"dependencies": [', -15, "exited -15 without a complete report"),
         (subprocess.TimeoutExpired("pip-audit", 240), 0, "scanner timed out"),
@@ -152,16 +173,25 @@ def test_scanner_failure_or_interruption_fails_closed(run_gate, scan, exit_code,
 @pytest.mark.parametrize("scanner_exit", [0, 1])
 def test_advisory_fails_even_with_complete_inventory(run_gate, scanner_exit):
     affected = dependency("second-lib", "2.0", [{"id": "TEST-ADVISORY-1"}])
-    code, report, stderr = run_gate({"dependencies": [ALPHA, affected]}, returncode=scanner_exit)
+    code, report, stderr = run_gate(
+        {"dependencies": [ALPHA, affected, MULTIPART, STARLETTE]}, returncode=scanner_exit
+    )
 
     assert code != 0
     assert report["status"] == "failed"
-    assert report["dependencies"][1]["advisories"] == ["TEST-ADVISORY-1"]
+    assert report["dependencies"][2]["advisories"] == ["TEST-ADVISORY-1"]
     assert "second-lib==2.0 (TEST-ADVISORY-1)" in stderr
 
 
 def test_normalized_names_and_equivalent_versions_pass(run_gate):
-    scan = {"dependencies": [dependency("FIRST.lib", "1.1.0"), dependency("Second_Lib", "2.0.0")]}
+    scan = {
+        "dependencies": [
+            dependency("FIRST.lib", "1.1.0"),
+            dependency("Python.Multipart", "0.0.36.0"),
+            dependency("Second_Lib", "2.0.0"),
+            dependency("STARLETTE", "1.11.2.0"),
+        ],
+    }
     code, report, stderr = run_gate(scan)
 
     assert code == 0
@@ -186,3 +216,108 @@ def test_audit_of_wrong_environment_fails(run_gate):
     assert code != 0
     assert report["status"] == "failed"
     assert "ToolForge is missing from the environment" in stderr
+
+
+@pytest.mark.parametrize(
+    ("version", "missing_fixes"),
+    [
+        (
+            "1.3.1",
+            [
+                "GHSA-c375-xmjr-3hg8",
+                "GHSA-g2cf-gvmv-xqv6",
+                "GHSA-r9ph-x68w-rx5r",
+                "GHSA-x93w-7jmp-whwp",
+            ],
+        ),
+        ("1.11.0", ["GHSA-c375-xmjr-3hg8", "GHSA-r9ph-x68w-rx5r", "GHSA-x93w-7jmp-whwp"]),
+        ("1.11.1", ["GHSA-c375-xmjr-3hg8", "GHSA-x93w-7jmp-whwp"]),
+        ("1.11.2rc1", ["GHSA-c375-xmjr-3hg8", "GHSA-x93w-7jmp-whwp"]),
+    ],
+)
+def test_upstream_fix_required_even_when_scanner_reports_clean(run_gate, version, missing_fixes):
+    scan = {"dependencies": [ALPHA, BETA, MULTIPART, dependency("Starlette", version)]}
+
+    code, report, stderr = run_gate(scan, starlette_version=version)
+
+    assert code == 1
+    assert report["status"] == "failed"
+    assert report["scanner_exit"] == 0
+    assert all(row["advisories"] == [] for row in report["dependencies"])
+    assert report["policy_violations"] == [
+        {
+            "name": "starlette",
+            "version": version,
+            "minimum": "1.11.2",
+            "missing_fixes": missing_fixes,
+        }
+    ]
+    assert "Upstream advisory release policy failed" in stderr
+
+
+@pytest.mark.parametrize("version", ["1.11.2", "1.12.0", "2.0.0"])
+def test_release_policy_accepts_patched_and_newer_versions(run_gate, version):
+    scan = {"dependencies": [ALPHA, BETA, MULTIPART, dependency("starlette", version)]}
+
+    code, report, stderr = run_gate(scan, starlette_version=version)
+
+    assert code == 0
+    assert report["status"] == "passed"
+    assert report["policy_violations"] == []
+    assert not stderr
+
+
+def test_newer_version_with_scanner_advisory_fails(run_gate):
+    starlette = dependency("starlette", "2.0.0", [{"id": "TEST-FUTURE-ADVISORY"}])
+
+    code, report, stderr = run_gate(
+        {"dependencies": [ALPHA, BETA, MULTIPART, starlette]}, starlette_version="2.0.0"
+    )
+
+    assert code == 1
+    assert report["policy_violations"] == []
+    assert report["dependencies"][-1]["advisories"] == ["TEST-FUTURE-ADVISORY"]
+    assert "Unresolved advisories" in stderr
+
+
+def test_missing_installed_starlette_fails_before_scanning(run_gate):
+    installed = [distribution("python-multipart", "0.0.36"), distribution("MCPToolForge", "0.1.0")]
+
+    code, report, stderr = run_gate(None, installed=installed, invoke=False)
+
+    assert code == 1
+    assert "scanner_exit" not in report
+    assert "Installed inventory is missing required dependency starlette" in stderr
+
+
+def test_missing_starlette_scan_row_fails(run_gate):
+    code, report, stderr = run_gate({"dependencies": [ALPHA, BETA, MULTIPART]})
+
+    assert code == 1
+    assert report["scanner_exit"] == 0
+    assert "Scanner report is missing starlette" in stderr
+
+
+@pytest.mark.parametrize(
+    ("version", "missing_fixes"),
+    [
+        ("0.0.31", ["GHSA-2mhv-3mch-9wvq", "GHSA-qj86-fwff-p8c8", "GHSA-v2qr-c7qm-5hwr"]),
+        ("0.0.35", ["GHSA-v2qr-c7qm-5hwr"]),
+    ],
+)
+def test_multipart_release_policy_requires_all_upstream_fixes(run_gate, version, missing_fixes):
+    scan = {"dependencies": [ALPHA, BETA, STARLETTE, dependency("python-multipart", version)]}
+
+    code, report, stderr = run_gate(scan, multipart_version=version)
+
+    assert code == 1
+    assert report["scanner_exit"] == 0
+    assert report["policy_violations"] == [
+        {
+            "name": "python-multipart",
+            "version": version,
+            "minimum": "0.0.36",
+            "missing_fixes": missing_fixes,
+        }
+    ]
+    assert "Upstream advisory release policy failed" in stderr

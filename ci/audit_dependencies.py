@@ -17,6 +17,22 @@ from packaging.version import InvalidVersion, Version
 
 LOCAL_PROJECT = "mcptoolforge"
 EXCLUSION_REASON = "First-party ToolForge code is reviewed in this checkout, not audited via PyPI."
+# Release qualification requires all fixes, including for deployments using SDK HTTP features.
+RELEASE_POLICY = {
+    # https://github.com/Kludex/starlette/security/advisories
+    "starlette": {
+        "GHSA-g2cf-gvmv-xqv6": Version("1.11.0"),
+        "GHSA-r9ph-x68w-rx5r": Version("1.11.1"),
+        "GHSA-c375-xmjr-3hg8": Version("1.11.2"),
+        "GHSA-x93w-7jmp-whwp": Version("1.11.2"),
+    },
+    # https://github.com/Kludex/python-multipart/security/advisories
+    "python-multipart": {
+        "GHSA-qj86-fwff-p8c8": Version("0.0.35"),
+        "GHSA-2mhv-3mch-9wvq": Version("0.0.35"),
+        "GHSA-v2qr-c7qm-5hwr": Version("0.0.36"),
+    },
+}
 
 
 class AuditError(Exception):
@@ -27,6 +43,13 @@ class AuditedDependency(TypedDict):
     name: str
     version: str
     advisories: list[str]
+
+
+class PolicyViolation(TypedDict):
+    name: str
+    version: str
+    minimum: str
+    missing_fixes: list[str]
 
 
 def package_pin(name: object, version: object) -> tuple[str, Version]:
@@ -60,6 +83,25 @@ def installed_inventory(
         raise AuditError("ToolForge is missing from the environment being audited.")
 
     return expected, [{"name": LOCAL_PROJECT, "version": str(project), "reason": EXCLUSION_REASON}]
+
+
+def check_release_policy(expected: dict[str, Version]) -> list[PolicyViolation]:
+    violations: list[PolicyViolation] = []
+    for name, fixes in RELEASE_POLICY.items():
+        version = expected.get(name)
+        if version is None:
+            raise AuditError(f"Installed inventory is missing required dependency {name}.")
+        missing_fixes = sorted(advisory for advisory, patched in fixes.items() if version < patched)
+        if missing_fixes:
+            violations.append(
+                {
+                    "name": name,
+                    "version": str(version),
+                    "minimum": str(max(fixes.values())),
+                    "missing_fixes": missing_fixes,
+                }
+            )
+    return violations
 
 
 def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -158,12 +200,15 @@ def audit(report_dir: Path, distributions: Iterable[metadata.Distribution]) -> i
         "expected_count": 0,
         "excluded": [],
         "dependencies": [],
+        "policy_violations": [],
     }
     pins = report_dir / "dependencies.txt"
     pins.write_text("", encoding="utf-8")
     try:
         expected, exclusions = installed_inventory(distributions)
         report.update(expected_count=len(expected), excluded=exclusions)
+        violations = check_release_policy(expected)
+        report["policy_violations"] = violations
         pins.write_text(
             "".join(f"{name}=={expected[name]}\n" for name in sorted(expected)), encoding="utf-8"
         )
@@ -196,10 +241,18 @@ def audit(report_dir: Path, distributions: Iterable[metadata.Distribution]) -> i
             raise AuditError(f"Unresolved advisories: {', '.join(affected)}.")
         if scan.returncode:
             raise AuditError(f"Scanner execution failed (exit {scan.returncode}).")
+        if violations:
+            details = [
+                f"{row['name']}=={row['version']} requires >= {row['minimum']} "
+                f"({', '.join(row['missing_fixes'])})"
+                for row in violations
+            ]
+            raise AuditError(f"Upstream advisory release policy failed: {', '.join(details)}.")
 
         report["status"] = "passed"
         print(
-            f"Audited all {len(expected)} expected public dependencies. No known advisories found."
+            f"Audited all {len(expected)} expected public dependencies. "
+            "Both the release policy and PyPI scan passed."
         )
     except AuditError as exc:
         report["error"] = str(exc)

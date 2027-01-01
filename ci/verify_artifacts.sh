@@ -13,6 +13,30 @@ if (( ${#wheels[@]} != 1 || ${#sdists[@]} != 1 )); then
     exit 1
 fi
 
+"$test_python" -I - "${wheels[0]}" "${sdists[0]}" <<'PY'
+from email.parser import BytesParser
+import sys
+from tarfile import open as open_tar
+from zipfile import ZipFile
+
+wheel_path, sdist_path = sys.argv[1:]
+with ZipFile(wheel_path) as wheel:
+    (entry,) = (name for name in wheel.namelist() if name.endswith(".dist-info/METADATA"))
+    wheel_metadata = BytesParser().parsebytes(wheel.read(entry))
+with open_tar(sdist_path) as sdist:
+    (entry,) = (name for name in sdist.getnames() if name.count("/") == 1
+                and name.endswith("/PKG-INFO"))
+    with sdist.extractfile(entry) as stream:
+        sdist_metadata = BytesParser().parse(stream)
+
+required = {"starlette>=1.11.2", "python-multipart>=0.0.36"}
+wheel_requirements = set(wheel_metadata.get_all("Requires-Dist", []))
+sdist_requirements = set(sdist_metadata.get_all("Requires-Dist", []))
+if not required <= wheel_requirements or wheel_requirements != sdist_requirements:
+    raise SystemExit("Wheel and sdist must declare matching requirements with the security floors.")
+print("Wheel and sdist dependency metadata match and include both security floors.")
+PY
+
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 uv export --locked --only-group ci-build --no-hashes --no-annotate \

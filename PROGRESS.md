@@ -1,6 +1,6 @@
 # Phase 0 progress and handoff
 
-**Phase 0.2 R1 locally verified. Fresh independent acceptance pending. Phase 0.3 is on hold.**
+**Phase 0.2 R2 verified locally. Fresh independent acceptance is pending.**
 
 The audit began on `main` at `1e25a7757a086d458c780d3b766f2105b83e510e`, tree `0076f56952bb3c74a5ae745fb258f16a0c7777ff`. Phase 0.1 documents were originally workspace outputs only. Phase 0.2 brought them into the isolated `feat/toolforge-baseline-stabilization` worktree. The main checkout and its ignored local environments were preserved.
 
@@ -60,3 +60,48 @@ remain the same.
 
 See `PHASE_0_2_R1_REPORT.md` in the review outputs. Hosted CI has no run
 evidence for this work. Wait for a fresh independent review before Phase 0.3.
+
+## Phase 0.2 R1 independent acceptance
+
+The independent review audited `1d47241a3ac61faf6225840b97bdf5c0cad58796`
+from an immutable snapshot. The rebuilt wheel rejected all 12 previously
+affected resolver combinations. The validated advisory gate passed all 31
+regression tests and behaved as expected in ten independent synthetic
+controls, an advisory lookup against public PyPI, and a forced connection
+failure. All 16 locked compatibility profiles, 20 unlocked installs,
+eight locked artifact installs and 24 installed CLI/stdio checks passed.
+Fresh coverage matches the previous independent measurements and exceeds all
+floors. Replaying the old aggregate reproduced the historical inflation.
+
+The rebuilt wheel still allows Starlette `1.3.1`, which is in two published
+upstream advisory ranges and is selected by the locked and unlocked minimum
+profiles. The configured PyPI advisory service returned no findings for that
+version during the review. The affected features are HTTP multipart parsing
+and Windows NTFS static-file serving. The installed ToolForge checks exercised
+stdio. Raise the Starlette metadata and minimum lock floor to a qualified
+patched release, verify a supplementary advisory source or release check,
+and resubmit the revision for independent acceptance.
+[Multipart advisory](https://github.com/Kludex/starlette/security/advisories/GHSA-g2cf-gvmv-xqv6),
+[Windows advisory](https://github.com/Kludex/starlette/security/advisories/GHSA-x93w-7jmp-whwp).
+
+A04–A06 remain open for production security. Hosted CI and release controls
+remain unverified. See `PHASE_0_2_R1_ACCEPTANCE.md` in the review outputs for
+the evidence and reproduction commands. The R1 review did not change the
+branch tip. Publication and Phase 0.3 remained on hold for approval.
+
+## Phase 0.2 R2 remediation
+
+R2 raises the Starlette floor to `>=1.11.2` and the python-multipart floor
+to `>=0.0.36`, pins both exact floors in the minimum profile and extends
+the CI advisory gate with seven vendor advisory rules. The PyPI scanner
+and exact inventory check remain required. The package verifier checks
+wheel and sdist metadata before the installed CLI and stdio checks.
+
+All 16 locked profiles and 20 unlocked installs passed both advisory checks.
+The original 31 advisory tests and 12 R2 cases passed. Eight clean artifact
+installs, 24 installed CLI and stdio checks, and both coverage floors passed.
+
+See `PHASE_0_2_R2_REPORT.md` in the review outputs for commands and
+qualification evidence. A04–A06 remain production release blockers.
+Fresh independent acceptance is required before advancing. Hosted CI
+and publication remain separate approval steps.

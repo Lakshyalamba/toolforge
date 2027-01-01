@@ -129,7 +129,18 @@ against the scanner output, and writes `reports/dependencies.txt` and
 `reports/advisories.json`. Empty inventories, missing or skipped packages,
 unresolved advisories and scanner failures stop the check.
 
+`RELEASE_POLICY` in `ci/audit_dependencies.py` records first patched versions
+from the Starlette and python-multipart upstream advisories. The gate requires
+both packages to be present and to include every recorded fix, even when the PyPI scan is clean. A clean
+policy result still requires a complete, successful PyPI scan. Review the
+upstream patches when changing this table and update the package floor,
+minimum lock and boundary tests together.
+[Starlette security advisories](https://github.com/Kludex/starlette/security/advisories),
+[python-multipart security advisories](https://github.com/Kludex/python-multipart/security/advisories).
+
 For package verification, build from a clean checkout with the locked backend.
+The artifact verifier checks that the wheel and sdist publish the same dependency
+metadata and both required dependency floors before testing installed behavior.
 
 ```bash
 uv sync --locked --python 3.11.17 --group current --group ci-build --extra dev

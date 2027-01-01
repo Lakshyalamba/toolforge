@@ -339,3 +339,28 @@ Ruff, Mypy, actionlint, lock freshness, strict Twine, eight isolated
 artifact installs and 24 installed CLI and stdio cases passed locally.
 The adverse package control and connection-failure control returned nonzero.
 Hosted GitHub Actions execution remains unverified.
+
+## Phase 0.2 R2 qualification
+
+R2 supersedes the Starlette and python-multipart minima in the previous qualification.
+
+| Resolution | AnyIO | MCP / types | HTTPX2 / HTTPCore2 | Starlette | python-multipart | DSPy, when enabled |
+| --- | --- | --- | --- | --- | --- | --- |
+| Minimum | 4.14.2 | 2.2.0 / 2.2.0 | 2.12.0 / 2.12.0 | 1.11.2 | 0.0.36 | 3.5.1 |
+| Current | 4.17.0 | 2.4.1 / 2.4.1 | 2.18.4 / 2.18.4 | 1.11.2 | 0.0.37 | 3.5.1 |
+
+The package verifier checks both distributions for equivalent requirements
+and the Starlette and python-multipart floors. The CI advisory check requires
+both a clean upstream policy result and a complete clean PyPI scan. See
+[AUDIT.md](AUDIT.md) for the upstream advisory ranges.
+
+The 16 locked profiles each collected 255 tests across CPython 3.11.17,
+3.12.15, 3.13.16 and 3.14.2. Each core profile passed 243 and skipped the
+same 12 DSPy-specific cases. Each DSPy profile passed all 255. All profiles
+passed both advisory checks. Exact line and branch counts match R1. The
+3.14.2 profiles measured 81.81% line and 73.39% branch coverage in core,
+and 85.61% line and 76.05% branch coverage with DSPy. The original 31
+advisory cases and 12 R2 cases passed. Ordinary unlocked wheel and sdist
+checks passed all 20 profiles. The separate artifact suite passed all eight
+clean installations and 24 installed CLI and stdio checks. Hosted CI
+remains unverified.
